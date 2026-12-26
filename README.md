@@ -3,8 +3,9 @@
 Backend for food order dispatch and live tracking.
 FastAPI, PostgreSQL and Redis. Design and trade-offs: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-- API docs: `/docs`
-- Health: `/health`
+- Live app: https://tomato-live-vrzt.onrender.com
+- API docs: https://tomato-live-vrzt.onrender.com/docs
+- Health: https://tomato-live-vrzt.onrender.com/health
 
 ## Run it locally (Docker)
 
@@ -77,6 +78,10 @@ moment. Results on a laptop, with web server, worker and databases together:
 | Ready to rider assigned, slowest | 1.4 s | 3.4 s |
 | Server or network errors | 0 | 0 |
 
+The live app on Render's free instance also delivered all 300 orders with 0
+double assignments and 0 errors, but slowly: riders were assigned after a
+median of 40 s. With 20 riders and 40 orders in 40 s the median was 1.0 s.
+
 ## Deploy (Render)
 
 1. Push this repository to GitHub.
@@ -103,7 +108,7 @@ sleeps after 15 idle minutes and takes about a minute to wake.
 | Support answers and delay reasons | Done; the LLM path is tested with a fake model |
 | Simulator | Done |
 | Rate limiting (600 requests per minute per user) | Done |
-| Live deployment | Not deployed yet |
+| Live deployment | Done, on Render |
 
 ## AI usage log
 
