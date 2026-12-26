@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP = {
-    ".env", ".git", ".venv", ".local", ".claude", ".pytest_cache", "__pycache__", "dist",
+    ".env", ".git", ".venv", ".local", ".pytest_cache", "__pycache__", "dist",
 }
 
 name = sys.argv[1]

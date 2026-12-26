@@ -110,6 +110,6 @@ sleeps after 15 idle minutes and takes about a minute to wake.
 | What | Tool | How it was used |
 |---|---|---|
 | Specification: endpoints, rules, build order | Me | Given to the AI as the brief |
-| Application code, tests, simulator, deploy files, docs | Claude Code | Written from my specification |
-| Dispatch tuning | Claude Code | The first simulation was slow (median 23 s to find a rider) because all orders went to the nearest rider. Open offers now count when choosing. |
+| Application code, tests, simulator, deploy files, docs | AI coding assistant | Written from my specification |
+| Dispatch tuning | AI coding assistant | The first simulation was slow (median 23 s to find a rider) because all orders went to the nearest rider. Open offers now count when choosing. |
 | Support answers at runtime | Claude API | Answers customers using one tool that reads their order |
