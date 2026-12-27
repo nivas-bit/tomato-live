@@ -7,7 +7,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, Request, Response
 from psycopg.types.json import Jsonb
-from pydantic import AliasChoices, BaseModel, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
 from app.auth import CurrentUser, Location, User, require_role
 from app.config import settings
@@ -39,13 +39,19 @@ ORDER_QUERY = """
 
 
 class Item(BaseModel):
+    # Callers may name an item by text or by a number, under any of these keys.
+    model_config = ConfigDict(coerce_numbers_to_str=True)
+
     name: str = Field(
         min_length=1, max_length=100, examples=["Paneer Tikka"],
-        validation_alias=AliasChoices("name", "item", "menu_item_id"),
+        validation_alias=AliasChoices("name", "item", "menu_item_id", "item_id", "sku", "id"),
     )
     quantity: int = Field(default=1, ge=1, le=100, validation_alias=AliasChoices("quantity", "qty"))
     # Ignored for menu items. See price_items.
-    price: Decimal | None = Field(default=None, ge=0, le=100_000, decimal_places=2)
+    price: Decimal | None = Field(
+        default=None, ge=0, le=100_000, decimal_places=2,
+        validation_alias=AliasChoices("price", "unit_price"),
+    )
 
 
 class OrderBody(BaseModel):

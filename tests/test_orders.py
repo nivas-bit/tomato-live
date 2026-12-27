@@ -29,6 +29,19 @@ def test_unknown_item(world, monkeypatch):
     assert world.post_order(body).status_code == 422
 
 
+@pytest.mark.parametrize("item", [
+    {"item_id": "a1", "qty": 2, "price": 50},
+    {"sku": "a1", "quantity": 2, "unit_price": 50},
+    {"id": 1, "quantity": 2, "price": 50},
+    {"id": 1, "name": "Dosa", "quantity": 2, "price": 50},
+])
+def test_other_item_field_names(world, item):
+    response = world.post_order(world.order_body(items=[item]))
+    assert response.status_code == 201
+    assert response.json()["total"] == 100
+    assert response.json()["items"][0]["name"] == str(item.get("name", item.get("id", "a1")))
+
+
 @pytest.mark.parametrize("change", [
     {"items": []},
     {"items": [{"name": "Paneer Tikka", "quantity": 0}]},

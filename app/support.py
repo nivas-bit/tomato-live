@@ -171,7 +171,7 @@ def llm_answer(question: str, user: User, order_id: UUID) -> str:
 class AskBody(BaseModel):
     question: str = Field(
         min_length=1, max_length=1000, examples=["Where is my order?"],
-        validation_alias=AliasChoices("question", "message"),
+        validation_alias=AliasChoices("question", "message", "query"),
     )
     order_id: UUID | None = None  # defaults to the customer's latest order
 
